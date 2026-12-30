@@ -9,16 +9,9 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Help and a new follow reply with the usage card, then the support message (OD-21).
-// LINE shows only the last message's quick reply, so the examples ride on the support message.
-func TestHelpMessages(t *testing.T) {
-	msgs, err := HelpMessages()
+func TestHelpFlexMessageQuickReply(t *testing.T) {
+	raw, err := HelpFlexMessage()
 	require.NoError(t, err)
-	require.Len(t, msgs, 2)
-	require.NotContains(t, string(msgs[0]), "quickReply")
-	require.Contains(t, string(msgs[1]), DonateURL)
-	require.Less(t, strings.Index(DonateText, "贊助換不到任何東西"), strings.Index(DonateText, DonateURL), "the rules come before the link")
-	raw := msgs[1]
 
 	var got struct {
 		QuickReply struct {
@@ -42,6 +35,7 @@ func TestHelpFlexMessageUsageText(t *testing.T) {
 	raw, err := HelpFlexMessage()
 	require.NoError(t, err)
 	s := string(raw)
+	require.NotContains(t, s, "ecpay.com.tw")
 
 	for _, want := range []string{
 		"關鍵字（姓名、醫院或科別），多個條件用空白分開",
