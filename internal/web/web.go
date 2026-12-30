@@ -138,8 +138,8 @@ type page struct {
 	CopyScript bool // the page has a 「複製 Email」 button and loads /copy.js
 
 	// Set by render.
-	HeadTitle, OGImage, LineURL, RepoURL, DonateURL string
-	HeaderSearch                                    bool // every page but home has the search box in the header
+	HeadTitle, OGImage, LineURL, RepoURL string
+	HeaderSearch                         bool // every page but home has the search box in the header
 }
 
 // example is a search shown on the home page, the same kinds as the help card's.
@@ -174,8 +174,7 @@ func (h *Handler) about(w http.ResponseWriter, r *http.Request) {
 			Differences []point
 			FAQs        any
 			LineURL     string
-			DonateURL   string
-		}{linetemplate.CoverageText, differences, faqs, lineAddURL, linetemplate.DonateURL}})
+		}{linetemplate.CoverageText, differences, faqs, lineAddURL}})
 }
 
 // cardLabels are the doctor cards' fixed texts, shared with LINE.
@@ -500,7 +499,6 @@ func mailto(subject string) string {
 
 func render(w http.ResponseWriter, status int, name string, p page) {
 	p.LineURL = lineAddURL
-	p.DonateURL = linetemplate.DonateURL
 	p.RepoURL = repoURL
 	p.HeaderSearch = name != "home"
 	p.OGImage = siteURL + "/og.png"
